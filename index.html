@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôm Nay Ăn Gì? | Gợi Ý Thực Đơn Ngẫu Nhiên</title>
+    <meta name="description" content="Ứng dụng gợi ý thực đơn ngẫu nhiên với các món ăn Việt Nam, hỗ trợ cả món mặn và món chay">
+    
+    <!-- Google Fonts - Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+</head>
+<body>
+    <!-- Container chính -->
+    <div class="container">
+        
+        <!-- Màn hình bắt đầu -->
+        <div id="screen-start" class="screen active">
+            <div class="content">
+                <h1 class="main-title">
+                    <span class="title-line">Hôm Nay</span>
+                    <span class="title-line highlight">Ăn Gì?</span>
+                </h1>
+                <p class="subtitle">Để chúng tôi gợi ý một món ngon cho bạn</p>
+                
+                <div class="button-group" role="group" aria-label="Chọn loại món ăn">
+                    <button class="btn btn-primary" id="btn-meat" data-diet="man" aria-label="Chọn món mặn - món ăn có thịt cá">
+                        <span class="btn-icon" aria-hidden="true">🍖</span>
+                        <span class="btn-text">Ăn Mặn</span>
+                    </button>
+                    
+                    <button class="btn btn-primary" id="btn-vegetarian" data-diet="chay" aria-label="Chọn món chay - món ăn thuần chay">
+                        <span class="btn-icon" aria-hidden="true">🥬</span>
+                        <span class="btn-text">Ăn Chay</span>
+                    </button>
+                </div>
+                
+                <div class="footer-text">
+                    <p>💡 Chúng tôi sẽ không gợi ý lặp lại 3 món gần nhất</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Màn hình gợi ý -->
+        <div id="screen-suggestion" class="screen">
+            <div class="content">
+                <h2 class="suggestion-title">Gợi ý cho bạn:</h2>
+                
+                <div class="suggestion-card">
+                    <div class="dish-info">
+                        <h3 id="main-dish-name" class="dish-name">---</h3>
+                        <div id="side-dish-container" class="side-dish" style="display: none;">
+                            <span class="plus-sign">+</span>
+                            <span id="side-dish-name" class="side-dish-name">---</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group" role="group" aria-label="Hành động với gợi ý">
+                    <button class="btn btn-success" id="btn-confirm" aria-label="Xác nhận chọn món này và xem công thức">
+                        <span class="btn-icon" aria-hidden="true">✅</span>
+                        <span class="btn-text">Chốt đơn!</span>
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="btn-change" aria-label="Gợi ý món khác">
+                        <span class="btn-icon" aria-hidden="true">🔄</span>
+                        <span class="btn-text">Đổi món khác</span>
+                        <div class="loading-spinner" style="display: none;" aria-hidden="true">
+                            <div class="spinner"></div>
+                        </div>
+                    </button>
+                </div>
+                
+                <button class="btn-back" id="btn-back-to-start">
+                    ← Chọn lại loại món
+                </button>
+            </div>
+        </div>
+        
+        <!-- Màn hình kết quả -->
+        <div id="screen-result" class="screen">
+            <div class="content">
+                <h2 class="result-title">Công thức của bạn</h2>
+                
+                <div class="recipe-container">
+                    <!-- Món chính -->
+                    <div class="recipe-card" id="main-recipe">
+                        <div class="recipe-header">
+                            <h3 class="recipe-name" id="main-recipe-name">---</h3>
+                            <button class="btn-copy" id="btn-copy-main" title="Sao chép công thức">
+                                <span class="copy-icon">📋</span>
+                            </button>
+                        </div>
+                        
+                        <div class="recipe-content">
+                            <div class="ingredients-section">
+                                <h4 class="section-title">🥬 Nguyên liệu:</h4>
+                                <ul id="main-ingredients" class="ingredients-list">
+                                    <!-- Danh sách nguyên liệu sẽ được thêm bằng JS -->
+                                </ul>
+                            </div>
+                            
+                            <div class="instructions-section">
+                                <h4 class="section-title">👨‍🍳 Cách làm:</h4>
+                                <ol id="main-instructions" class="instructions-list">
+                                    <!-- Danh sách cách làm sẽ được thêm bằng JS -->
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Món phụ (chỉ hiện với món mặn) -->
+                    <div class="recipe-card" id="side-recipe" style="display: none;">
+                        <div class="recipe-header">
+                            <h3 class="recipe-name" id="side-recipe-name">---</h3>
+                            <button class="btn-copy" id="btn-copy-side" title="Sao chép công thức">
+                                <span class="copy-icon">📋</span>
+                            </button>
+                        </div>
+                        
+                        <div class="recipe-content">
+                            <div class="ingredients-section">
+                                <h4 class="section-title">🥬 Nguyên liệu:</h4>
+                                <ul id="side-ingredients" class="ingredients-list">
+                                    <!-- Danh sách nguyên liệu sẽ được thêm bằng JS -->
+                                </ul>
+                            </div>
+                            
+                            <div class="instructions-section">
+                                <h4 class="section-title">👨‍🍳 Cách làm:</h4>
+                                <ol id="side-instructions" class="instructions-list">
+                                    <!-- Danh sách cách làm sẽ được thêm bằng JS -->
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" id="btn-copy-all">
+                        <span class="btn-icon">📋</span>
+                        <span class="btn-text">Copy tất cả</span>
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="btn-back-to-suggestion">
+                        <span class="btn-icon">←</span>
+                        <span class="btn-text">Quay lại</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toast notification -->
+        <div id="toast" class="toast">
+            <span id="toast-message">Đã sao chép!</span>
+        </div>
+        
+        <!-- Loading overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner-large">
+                    <div class="spinner-large"></div>
+                </div>
+                <p class="loading-text">Đang tìm món ngon cho bạn...</p>
+            </div>
+        </div>
+        
+        <!-- Error modal -->
+        <div id="error-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚠️ Có lỗi xảy ra</h3>
+                </div>
+                <div class="modal-body">
+                    <p id="error-message">Đã có lỗi xảy ra. Vui lòng thử lại.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="btn-close-error">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
